@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Hub | Contact Professionals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --primary-black: #000000;
+            --secondary-black: #1A1A1A;
+            --white: #FFFFFF;
+            --gold: #D4AF37;
+            --gray: #333333;
+            --light-gray: #666666;
+            --background-dark: #0A0A0A;
+            --border-dark: #2A2A2A;
+            --light-gold: #E4D4B4;
+            --dark-gold: #A8873D;
+            --accent-gold: #FFD700;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--white);
+            color: var(--primary-black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 90px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .gold {
+            color: var(--gold);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ===== MAIN NAVBAR ===== */
+        .main-navbar {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+        }
+
+        .main-navbar.scrolled {
+            padding: 15px 0;
+            background-color: rgba(0, 0, 0, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo */
+        .nav-logo {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            z-index: 1001;
+        }
+
+        .logo-main {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+        }
+
+        /* Desktop Navigation Links */
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: var(--transition);
+            padding: 8px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link.active {
+            color: var(--gold);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            animation: underlineAppear 0.3s ease;
+        }
+
+        @keyframes underlineAppear {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .mobile-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Mobile Navigation Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(-20px);
+        }
+
+        .mobile-nav.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .mobile-nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 12px 30px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mobile-nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .mobile-nav-link:hover::before {
+            left: 100%;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            color: var(--gold);
+            background-color: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-nav-link.active {
+            border-left: 3px solid var(--gold);
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 28px;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .mobile-nav-close:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        /* Overlay when mobile menu is open */
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                gap: 25px;
+            }
+            
+            .nav-link {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 20px;
+            }
+            
+            .mobile-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .logo-main {
+                font-size: 20px;
+            }
+            
+            .logo-sub {
+                font-size: 9px;
+            }
+            
+            .main-navbar {
+                padding: 15px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mobile-nav-link {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+            
+            .logo-main {
+                font-size: 18px;
+            }
+        }
+
+        /* Hero Section (for demo purposes) */
+        .hero {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Demo content */
+        .demo-content {
+            padding: 40px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary-black);
+            text-align: center;
+        }
+
+        .demo-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        .demo-footer {
+            background-color: var(--background-dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+     <nav class="main-navbar" id="mainNavbar">
+    <div class="nav-container">
+        <!-- Logo -->
+        <a href="./index.html" class="nav-logo">
+            <div class="logo-main"> Vellora Design </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navLinks">
+            <li><a href="./index.html" class="nav-link">HOME</a></li>
+            <li><a href="./Studio.html" class="nav-link">STUDIO</a></li>
+            <li><a href="./Projects.html" class="nav-link ">PROJECTS</a></li>
+            <li><a href="./News.html" class="nav-link ">NEWS</a></li> 
+            <li><a href="./Contact.html" class="nav-link active">CONTACT</a></li>
+        </ul>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+    <!-- Demo Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Vellora Design</h1>
+            <p class="hero-subtitle">Professional architecture and design services with a focus on innovation, sustainability, and exceptional craftsmanship.</p>
+        </div>
+    </section>
+
+    <!-- Demo Content -->
+    <div class="container demo-content">
+        <h2 class="section-title">Navigation Demo</h2>
+        
+        <p class="demo-text">
+            This is a demonstration of the responsive navigation bar. On desktop screens, you'll see the traditional horizontal navigation. On mobile devices (screen width less than 768px), the navigation transforms into a hamburger menu that reveals a full-screen dropdown menu when clicked.
+        </p>
+        
+        <p class="demo-text">
+            Try resizing your browser window to see the responsive behavior in action. The mobile menu has smooth animations and a clean, professional design that matches the overall aesthetic of the website.
+        </p>
+        
+        <p class="demo-text">
+            The navigation is fully functional and includes active state indicators for the current page. All links are properly structured for accessibility and SEO optimization.
+        </p>
+    </div>
+
+    <!-- Demo Footer -->
+    <footer class="demo-footer">
+        <div class="container">
+            <p>&copy; 2025 Vellora Design. All rights reserved.</p>
+            <p>Architecture | Design | Management</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const mainNavbar = document.getElementById('mainNavbar');
+            const mobileToggle = document.getElementById('mobileToggle');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const mobileNavClose = document.getElementById('mobileNavClose');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    mainNavbar.classList.add('scrolled');
+                } else {
+                    mainNavbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Mobile menu toggle
+            function openMobileMenu() {
+                mobileNav.classList.add('active');
+                mobileOverlay.classList.add('active');
+                toggleIcon.classList.remove('fa-bars');
+                toggleIcon.classList.add('fa-times');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeMobileMenu() {
+                mobileNav.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                toggleIcon.classList.remove('fa-times');
+                toggleIcon.classList.add('fa-bars');
+                document.body.style.overflow = '';
+            }
+            
+            // Event listeners
+            mobileToggle.addEventListener('click', openMobileMenu);
+            mobileNavClose.addEventListener('click', closeMobileMenu);
+            mobileOverlay.addEventListener('click', closeMobileMenu);
+            
+            // Close mobile menu when clicking on a link
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+            
+            // Set active nav link based on current page
+            function setActiveNavLink() {
+                const currentPage = window.location.pathname.split('/').pop();
+                const desktopLinks = document.querySelectorAll('.nav-link');
+                const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+                
+                // Remove active class from all links
+                desktopLinks.forEach(link => link.classList.remove('active'));
+                mobileLinks.forEach(link => link.classList.remove('active'));
+                
+                // Add active class to current page link
+                desktopLinks.forEach(link => {
+                    if (link.getAttribute('href') === currentPage || 
+                        (currentPage === '' && link.getAttribute('href') === './index.html')) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                mobileLinks.forEach(link => {
+                    if (link.getAttribute('href') === currentPage || 
+                        (currentPage === '' && link.getAttribute('href') === './index.html')) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Initialize
+            setActiveNavLink();
+            
+            // Close mobile menu on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
